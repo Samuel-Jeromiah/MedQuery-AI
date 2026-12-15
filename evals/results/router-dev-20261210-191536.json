@@ -1,0 +1,356 @@
+{
+ "router": 1,
+ "rows": [
+  {
+   "question": "What is the total number of editorials in the collection?",
+   "expected": "count_articles",
+   "chosen": "count_articles",
+   "right": true,
+   "shortlist": [
+    "count_articles",
+    "articles_per_year",
+    "articles_by_kind",
+    "affiliation_count",
+    "mention_count",
+    "topic_count"
+   ],
+   "reason": "Counts all editorial articles with no year range, matching the count_articles template with kind set to editorial."
+  },
+  {
+   "question": "Give me the article count for every single year",
+   "expected": "articles_per_year",
+   "chosen": "articles_per_year",
+   "right": true,
+   "shortlist": [
+    "articles_per_year",
+    "count_articles",
+    "mention_count",
+    "topic_per_year"
+   ],
+   "reason": "The question asks for article counts per year with no topic, kind, or year range given, so the all-kinds per-year template fits with defaults."
+  },
+  {
+   "question": "How are the papers split across research, review, editorial and correction?",
+   "expected": "articles_by_kind",
+   "chosen": "articles_by_kind",
+   "right": true,
+   "shortlist": [
+    "articles_by_kind",
+    "trial_counts",
+    "top_journals"
+   ],
+   "reason": "The question asks for the count of articles of each kind (research, review, editorial, correction), which matches articles_by_kind with no year filter given."
+  },
+  {
+   "question": "Name the journals with the largest number of publications",
+   "expected": "top_journals",
+   "chosen": "top_journals",
+   "right": true,
+   "shortlist": [
+    "top_journals",
+    "articles_per_year",
+    "top_authors",
+    "top_topics"
+   ],
+   "reason": "The question asks for journals ranked by number of publications, with no filters, so template defaults apply."
+  },
+  {
+   "question": "Which MeSH subjects are most often the main focus of papers?",
+   "expected": "top_topics",
+   "chosen": "top_topics",
+   "right": true,
+   "shortlist": [
+    "top_topics",
+    "top_journals",
+    "affiliation_count",
+    "top_authors"
+   ],
+   "reason": "The question asks for the most common main MeSH topics across all papers, with no filters given, so the top_topics template fits with defaults."
+  },
+  {
+   "question": "How many papers have macrophages as a main subject?",
+   "expected": "topic_count",
+   "chosen": "topic_count",
+   "right": true,
+   "shortlist": [
+    "topic_articles",
+    "mention_count",
+    "topic_count",
+    "mention_search",
+    "author_articles"
+   ],
+   "reason": "Counts articles with macrophages as a main MeSH topic, with no kind or year filter given."
+  },
+  {
+   "question": "How many papers are mainly about T cells?",
+   "expected": "topic_count",
+   "chosen": "topic_count",
+   "right": true,
+   "shortlist": [
+    "topic_articles",
+    "topic_count",
+    "topic_per_year",
+    "mention_search",
+    "author_articles"
+   ],
+   "reason": "Counting articles with T cells as a main topic, using the T-Lymphocytes MeSH term with no kind or year filter."
+  },
+  {
+   "question": "Show the yearly number of articles about the gut microbiome",
+   "expected": "topic_per_year",
+   "chosen": "topic_per_year",
+   "right": true,
+   "shortlist": [
+    "topic_per_year",
+    "topic_count",
+    "topic_articles",
+    "articles_per_year"
+   ],
+   "reason": "The question asks for a yearly count of articles on one topic, the gut microbiome, which maps to the Gastrointestinal Microbiome MeSH term."
+  },
+  {
+   "question": "How many articles about lung cancer were published each year?",
+   "expected": "topic_per_year",
+   "chosen": "topic_per_year",
+   "right": true,
+   "shortlist": [
+    "articles_per_year",
+    "articles_by_kind",
+    "count_articles",
+    "topic_per_year"
+   ],
+   "reason": "The question asks for yearly article counts on one topic, lung cancer, which maps to the MeSH term 'Lung Neoplasms'."
+  },
+  {
+   "question": "Yearly number of articles about dendritic cells",
+   "expected": "topic_per_year",
+   "chosen": "topic_per_year",
+   "right": true,
+   "shortlist": [
+    "topic_per_year",
+    "topic_articles",
+    "topic_count",
+    "articles_per_year"
+   ],
+   "reason": "The question asks for yearly article counts on one topic, matching topic_per_year with the glossary term for dendritic cells and default year range."
+  },
+  {
+   "question": "Give me recent papers whose main topic is breast cancer",
+   "expected": "topic_articles",
+   "chosen": "topic_articles",
+   "right": true,
+   "shortlist": [
+    "topic_articles",
+    "mention_search",
+    "top_journals",
+    "author_articles"
+   ],
+   "reason": "The question asks for recent papers with breast cancer as main topic, matching the topic_articles template with the glossary MeSH term."
+  },
+  {
+   "question": "How many abstracts mention cemiplimab?",
+   "expected": "mention_count",
+   "chosen": "mention_count",
+   "right": true,
+   "shortlist": [
+    "mention_count",
+    "mention_search",
+    "top_journals",
+    "topic_count",
+    "affiliation_count",
+    "count_articles"
+   ],
+   "reason": "Counting articles mentioning a drug name in title or abstract matches the mention_count template with words set to cemiplimab."
+  },
+  {
+   "question": "Show papers that mention tertiary lymphoid structures",
+   "expected": "mention_search",
+   "chosen": "mention_search",
+   "right": true,
+   "shortlist": [
+    "topic_articles",
+    "mention_search",
+    "trial_counts",
+    "author_articles"
+   ],
+   "reason": "The question asks for papers mentioning a phrase in the text, which matches the mention_search template."
+  },
+  {
+   "question": "Which authors have written the largest number of papers?",
+   "expected": "top_authors",
+   "chosen": "top_authors",
+   "right": true,
+   "shortlist": [
+    "top_authors",
+    "top_journals",
+    "affiliation_count",
+    "top_topics"
+   ],
+   "reason": "The question asks which authors have the most papers, matching the top_authors template with the default row limit and no year filter."
+  },
+  {
+   "question": "Show me what Jedd Wolchok has published",
+   "expected": "author_articles",
+   "chosen": "author_articles",
+   "right": true,
+   "shortlist": [
+    "articles_by_kind",
+    "top_authors",
+    "author_articles",
+    "trial_counts"
+   ],
+   "reason": "The question asks to list an author's publications, matching the author_articles template with the name given as 'Last, First'."
+  },
+  {
+   "question": "Give me the details for PMID 42880248",
+   "expected": "article_details",
+   "chosen": "article_details",
+   "right": true,
+   "shortlist": [
+    "article_details",
+    "trial_counts",
+    "mention_count"
+   ],
+   "reason": "The question asks for everything about one article given its PMID, which matches the article_details template."
+  },
+  {
+   "question": "How many articles involve researchers based in Italy?",
+   "expected": "affiliation_count",
+   "chosen": "affiliation_count",
+   "right": true,
+   "shortlist": [
+    "affiliation_count",
+    "articles_by_kind",
+    "top_journals",
+    "count_articles",
+    "mention_count",
+    "topic_count"
+   ],
+   "reason": "Counts articles with an author affiliation mentioning Italy, matching the place blank of affiliation_count."
+  },
+  {
+   "question": "How many trials are there in each clinical trial phase?",
+   "expected": "trial_counts",
+   "chosen": "trial_counts",
+   "right": true,
+   "shortlist": [
+    "trial_counts",
+    "affiliation_count",
+    "topic_count",
+    "articles_by_kind"
+   ],
+   "reason": "The question asks for trial report counts by phase type with no year range, matching the trial_counts template."
+  },
+  {
+   "question": "How many research papers came out between 2010 and 2013?",
+   "expected": "count_articles",
+   "chosen": "count_articles",
+   "right": true,
+   "shortlist": [
+    "count_articles",
+    "top_journals",
+    "articles_by_kind",
+    "affiliation_count",
+    "topic_count",
+    "mention_count"
+   ],
+   "reason": "Counts research articles in the years 2010 to 2013, matching the question's kind and year range."
+  },
+  {
+   "question": "How many editorials appeared in each year from 2016 to 2020?",
+   "expected": "articles_per_year",
+   "chosen": "articles_per_year",
+   "right": true,
+   "shortlist": [
+    "articles_per_year",
+    "count_articles",
+    "affiliation_count",
+    "topic_per_year"
+   ],
+   "reason": "Counts editorials in each year from 2016 to 2020, matching the articles_per_year template with kind and year range."
+  },
+  {
+   "question": "How many papers have dendritic cells as their main subject?",
+   "expected": "topic_count",
+   "chosen": "topic_count",
+   "right": true,
+   "shortlist": [
+    "topic_count",
+    "topic_articles",
+    "mention_count",
+    "count_articles",
+    "affiliation_count"
+   ],
+   "reason": "Counts articles with dendritic cells as a main MeSH topic, with no kind or year filter given."
+  },
+  {
+   "question": "What are the 5 most common main subjects of 2021 papers?",
+   "expected": "top_topics",
+   "chosen": null,
+   "right": false,
+   "shortlist": [
+    "count_articles",
+    "articles_by_kind",
+    "topic_count",
+    "affiliation_count",
+    "mention_count"
+   ],
+   "reason": "Ranking the top 5 main subjects is not expressed by any available template, which only count articles for a single topic."
+  },
+  {
+   "question": "In how many papers does the word nanobody appear?",
+   "expected": "mention_count",
+   "chosen": null,
+   "right": false,
+   "shortlist": [
+    "articles_by_kind",
+    "affiliation_count",
+    "count_articles",
+    "trial_counts"
+   ],
+   "reason": "Counting papers containing a specific word in the text is not covered by any available template."
+  },
+  {
+   "question": "In total, how many phase I trial reports are there?",
+   "expected": null,
+   "chosen": "trial_counts",
+   "right": false,
+   "shortlist": [
+    "trial_counts",
+    "affiliation_count",
+    "topic_count",
+    "articles_by_kind"
+   ],
+   "reason": "The question asks for the count of phase I trial reports, which trial_counts returns per type; the user wants only the phase I row, with no year range given."
+  },
+  {
+   "question": "What share of the 2021 papers are reviews?",
+   "expected": null,
+   "chosen": "articles_by_kind",
+   "right": false,
+   "shortlist": [
+    "count_articles",
+    "top_journals",
+    "articles_by_kind",
+    "topic_count",
+    "affiliation_count",
+    "mention_count"
+   ],
+   "reason": "The question asks for the share of each kind in 2021, which articles_by_kind returns per kind for a year range, from which the review share can be computed."
+  },
+  {
+   "question": "How many papers have both NK cells and dendritic cells as main subjects?",
+   "expected": null,
+   "chosen": null,
+   "right": true,
+   "shortlist": [
+    "topic_articles",
+    "topic_count",
+    "topic_per_year",
+    "mention_search",
+    "author_articles"
+   ],
+   "reason": "The question requires papers with two topics (NK cells and dendritic cells) together, which no single-topic template can express."
+  }
+ ]
+}

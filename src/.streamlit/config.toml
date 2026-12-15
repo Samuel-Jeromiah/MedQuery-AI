@@ -1,0 +1,48 @@
+# MedQuery-AI look: plum and blush, light mode.
+# This file sits next to app.py, and Streamlit reads it from there whatever folder the
+# app starts from, so the local preview and a deployment use the same settings.
+
+[theme]
+base = "light"
+primaryColor = "#7A2E5B"             # plum: buttons, the current page, links
+backgroundColor = "#FFF9FB"          # page
+secondaryBackgroundColor = "#F8EDF3" # panels, inputs, the sidebar
+textColor = "#3A1F33"                # deep plum-brown, not black
+borderColor = "#EBD6E2"
+linkColor = "#7A2E5B"
+linkUnderline = false
+font = "sans-serif"
+baseFontSize = 16
+baseRadius = "medium"
+headingFontSizes = ["2.25rem", "1.625rem", "1.25rem", "1.0625rem", "1rem", "0.875rem"]
+headingFontWeights = [700, 650, 600, 600, 600, 600]
+metricValueFontSize = "1.75rem"
+codeTextColor = "#5E2246"
+codeBackgroundColor = "#F8EDF3"
+dataframeBorderColor = "#EBD6E2"
+dataframeHeaderBackgroundColor = "#F6E5EE"
+dataframeHeaderTextColor = "#5E2246"
+showWidgetBorder = true
+
+# Streamlit's "blue" family (st.info, blue badges) becomes plum, so nothing on the page is blue.
+blueColor = "#7A2E5B"
+blueBackgroundColor = "#F6E5EE"
+blueTextColor = "#5E2246"
+# Grays lean warm, to match.
+grayColor = "#9C8796"
+grayBackgroundColor = "#F3E8EE"
+grayTextColor = "#6E5367"
+
+# Charts. Series colors: plum, dark gold, olive, checked with the dataviz validator for
+# color-blind separation (all pairs) and 3:1 contrast on the page. Magnitude: one plum ramp.
+chartCategoricalColors = ["#8E3B6E", "#B8860B", "#557A2E"]
+# Streamlit wants exactly 10 colors in each ramp, or it falls back to its own (blue) defaults.
+chartSequentialColors = ["#F2DCE8", "#E7C2D6", "#DAA5C2", "#CB88AD", "#B96D98", "#A55583", "#8E3B6E", "#75305B", "#5C2548", "#431A35"]
+chartDivergingColors = ["#5C2548", "#8E3B6E", "#B96D98", "#DAA5C2", "#F2DCE8", "#E4ECD6", "#C2D4A3", "#9DB57A", "#6B8742", "#3F5A19"]
+
+[server]
+headless = true
+runOnSave = true
+
+[client]
+toolbarMode = "minimal"

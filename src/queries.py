@@ -22,18 +22,14 @@ def year_bounds(engine: Engine) -> tuple[int, int]:
 
 
 # ----------------------------------------------------------------- search --
-def search_articles(
-    engine: Engine,
-    keyword: str | None,
-    year_from: int | None,
-    year_to: int | None,
-    journals: list[str] | None,
-    limit: int = 200,
-) -> pd.DataFrame:
-    """Search articles with optional filters. Returns DataFrame of summary rows."""
-    where: list[str] = []
-    params: dict[str, Any] = {"limit": limit}
+KINDS = ("research", "review", "editorial", "correction")   # articles.kind, from PubMed's publication types
 
+
+def _search_filter(keyword: str | None, year_from: int | None, year_to: int | None,
+                   journals: list[str] | None, kind: str | None) -> tuple[str, dict[str, Any]]:
+    """The WHERE clause and its parameters, shared by search_articles and count_articles."""
+    where: list[str] = []
+    params: dict[str, Any] = {}
     if keyword:
         where.append("(a.title ILIKE :kw OR a.abstract ILIKE :kw)")
         params["kw"] = f"%{keyword}%"
@@ -46,14 +42,32 @@ def search_articles(
     if journals:
         where.append("j.name = ANY(:journals)")
         params["journals"] = list(journals)
+    if kind and kind != "any":
+        if kind not in KINDS:
+            raise ValueError(f"kind must be one of {', '.join(KINDS)}, or 'any'")
+        where.append("a.kind = :kind")
+        params["kind"] = kind
+    return ("WHERE " + " AND ".join(where) if where else ""), params
 
-    where_sql = "WHERE " + " AND ".join(where) if where else ""
+
+def search_articles(
+    engine: Engine,
+    keyword: str | None,
+    year_from: int | None,
+    year_to: int | None,
+    journals: list[str] | None,
+    limit: int = 200,
+    kind: str | None = None,
+) -> pd.DataFrame:
+    """Search articles with optional filters: summary rows, newest first."""
+    where_sql, params = _search_filter(keyword, year_from, year_to, journals, kind)
     sql = text(f"""
         SELECT
             a.pmid,
             a.title,
             a.year,
             j.name AS journal,
+            a.kind,
             (SELECT COUNT(*) FROM article_authors aa WHERE aa.article_id = a.pmid) AS n_authors,
             (SELECT COUNT(*) FROM article_mesh am WHERE am.article_id = a.pmid) AS n_mesh
         FROM articles a
@@ -62,13 +76,30 @@ def search_articles(
         ORDER BY a.year DESC NULLS LAST, a.pmid DESC
         LIMIT :limit
     """)
-    return pd.read_sql(sql, engine, params=params)
+    return pd.read_sql(sql, engine, params={**params, "limit": limit})
+
+
+def count_articles(
+    engine: Engine,
+    keyword: str | None,
+    year_from: int | None,
+    year_to: int | None,
+    journals: list[str] | None,
+    kind: str | None = None,
+) -> int:
+    """How many articles match the same filters as search_articles, without a limit."""
+    where_sql, params = _search_filter(keyword, year_from, year_to, journals, kind)
+    sql = text(f"SELECT COUNT(*) FROM articles a LEFT JOIN journals j ON a.journal_id = j.id {where_sql}")
+    with engine.connect() as c:
+        return int(c.execute(sql, params).scalar_one())
 
 
 # ----------------------------------------------------------------- detail --
 def get_article_detail(engine: Engine, pmid: int) -> dict | None:
+    """One article: its fields, authors in order, all MeSH terms, and the main topics among them."""
     sql = text("""
-        SELECT a.pmid, a.title, a.abstract, a.year, j.name AS journal
+        SELECT a.pmid, a.title, a.abstract, a.year, j.name AS journal,
+               a.kind, a.pub_types, a.doi, a.pmc_id, a.keywords
         FROM articles a
         LEFT JOIN journals j ON a.journal_id = j.id
         WHERE a.pmid = :pmid
@@ -81,7 +112,7 @@ def get_article_detail(engine: Engine, pmid: int) -> dict | None:
         ORDER BY aa.position
     """)
     mesh_sql = text("""
-        SELECT mt.term
+        SELECT mt.term, am.is_major
         FROM article_mesh am
         JOIN mesh_terms mt ON mt.id = am.mesh_id
         WHERE am.article_id = :pmid
@@ -92,13 +123,46 @@ def get_article_detail(engine: Engine, pmid: int) -> dict | None:
         if not row:
             return None
         authors = [r[0] for r in c.execute(authors_sql, {"pmid": pmid})]
-        mesh = [r[0] for r in c.execute(mesh_sql, {"pmid": pmid})]
-    return {**dict(row), "authors": authors, "mesh_terms": mesh}
+        mesh = c.execute(mesh_sql, {"pmid": pmid}).all()
+    article = dict(row)
+    article["pub_types"] = list(article["pub_types"] or [])
+    article["keywords"] = list(article["keywords"] or [])
+    return {**article, "authors": authors, "mesh_terms": [t for t, _ in mesh],
+            "main_topics": [t for t, major in mesh if major]}
 
 
 # ---------------------------------------------------------- LLM Q&A path --
-def run_readonly_query(engine: Engine, sql: str, statement_timeout_ms: int = 5000) -> pd.DataFrame:
-    """Execute a SELECT generated by the LLM under the read-only role."""
+def run_readonly_query(
+    engine: Engine,
+    sql: str,
+    params: dict[str, Any] | None = None,
+    *,
+    statement_timeout_ms: int = 5000,
+    max_rows: int | None = None,
+) -> tuple[pd.DataFrame, bool]:
+    """Run one already-checked SELECT in a read-only transaction with a time limit.
+
+    Call it through safe_sql.safe_execute(), which checks the SQL first.
+    Returns (rows, truncated). With max_rows, only max_rows + 1 rows are fetched,
+    in one go from a server-side cursor, and truncated says whether there were more.
+    Without params the SQL goes to the driver as it is, so a ':' or '%' inside a
+    string stays text. With params it goes through text(), which binds :name.
+    """
+    if max_rows is not None and max_rows < 1:
+        raise ValueError("max_rows must be at least 1, or None for all rows")
     with engine.connect() as c:
-        c.execute(text(f"SET LOCAL statement_timeout = {statement_timeout_ms}"))
-        return pd.read_sql(text(sql), c)
+        c.exec_driver_sql("SET TRANSACTION READ ONLY")
+        c.exec_driver_sql(f"SET LOCAL statement_timeout = {int(statement_timeout_ms)}")
+        options: dict[str, Any] = {"yield_per": max_rows + 1} if max_rows else {"stream_results": True}
+        if params:
+            result = c.execute(text(sql), params, execution_options=options)
+        else:
+            result = c.exec_driver_sql(sql, execution_options={**options, "no_parameters": True})
+        try:
+            columns = list(result.keys())
+            rows = result.fetchmany(max_rows + 1) if max_rows else result.fetchall()
+        finally:
+            result.close()
+    truncated = max_rows is not None and len(rows) > max_rows
+    records = [tuple(r) for r in (rows[:max_rows] if truncated else rows)]
+    return pd.DataFrame.from_records(records, columns=columns, coerce_float=True), truncated

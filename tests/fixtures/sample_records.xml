@@ -1,0 +1,99 @@
+<?xml version="1.0" ?>
+<!DOCTYPE PubmedArticleSet PUBLIC "-//NLM//DTD PubMedArticle, 1st January 2025//EN" "https://dtd.nlm.nih.gov/ncbi/pubmed/out/pubmed_250101.dtd">
+<!-- Two made-up PubMed records in PubMed's real XML format, for offline tests. -->
+<PubmedArticleSet>
+<PubmedArticle>
+  <MedlineCitation Status="MEDLINE" Owner="NLM">
+    <PMID Version="1">11111111</PMID>
+    <Article PubModel="Print-Electronic">
+      <Journal>
+        <JournalIssue CitedMedium="Internet">
+          <Volume>12</Volume>
+          <Issue>3</Issue>
+          <PubDate><Year>2017</Year><Month>Jan</Month><Day>26</Day></PubDate>
+        </JournalIssue>
+        <Title>Journal of Example Immunology</Title>
+      </Journal>
+      <ArticleTitle>A synthetic study of tumour immunity.</ArticleTitle>
+      <ELocationID EIdType="doi" ValidYN="Y">10.1000/example.123</ELocationID>
+      <Abstract>
+        <AbstractText Label="BACKGROUND">Tumours evade immune attack.</AbstractText>
+        <AbstractText Label="RESULTS">Systemic responses were required.</AbstractText>
+      </Abstract>
+      <AuthorList CompleteYN="Y">
+        <Author ValidYN="Y">
+          <LastName>Doe</LastName>
+          <ForeName>Jane A</ForeName>
+          <Initials>JA</Initials>
+          <AffiliationInfo>
+            <Affiliation>Department of Pathology, Example University, Boston, MA, USA. Electronic address: jane.doe@example.org.</Affiliation>
+          </AffiliationInfo>
+        </Author>
+        <Author ValidYN="Y">
+          <LastName>Roe</LastName>
+          <ForeName>Richard</ForeName>
+          <Initials>R</Initials>
+          <AffiliationInfo><Affiliation>Institute A, City, Country.</Affiliation></AffiliationInfo>
+          <AffiliationInfo><Affiliation>Institute B, City, Country.</Affiliation></AffiliationInfo>
+        </Author>
+        <Author ValidYN="Y">
+          <CollectiveName>Example Study Group</CollectiveName>
+        </Author>
+      </AuthorList>
+      <Language>eng</Language>
+      <PublicationTypeList>
+        <PublicationType UI="D016428">Journal Article</PublicationType>
+        <PublicationType UI="D052061">Research Support, N.I.H., Extramural</PublicationType>
+      </PublicationTypeList>
+    </Article>
+    <MeshHeadingList>
+      <MeshHeading>
+        <DescriptorName UI="D000818" MajorTopicYN="N">Animals</DescriptorName>
+      </MeshHeading>
+      <MeshHeading>
+        <DescriptorName UI="D007167" MajorTopicYN="Y">Immunotherapy</DescriptorName>
+      </MeshHeading>
+      <MeshHeading>
+        <DescriptorName UI="D009369" MajorTopicYN="N">Neoplasms</DescriptorName>
+        <QualifierName UI="Q000276" MajorTopicYN="Y">immunology</QualifierName>
+      </MeshHeading>
+    </MeshHeadingList>
+    <KeywordList Owner="NOTNLM">
+      <Keyword MajorTopicYN="N">mass cytometry</Keyword>
+      <Keyword MajorTopicYN="N">tumor immunology</Keyword>
+      <Keyword MajorTopicYN="N">mass cytometry</Keyword>
+    </KeywordList>
+  </MedlineCitation>
+  <PubmedData>
+    <ArticleIdList>
+      <ArticleId IdType="pubmed">11111111</ArticleId>
+      <ArticleId IdType="doi">10.1000/example.123</ArticleId>
+      <ArticleId IdType="pmc">PMC1234567</ArticleId>
+    </ArticleIdList>
+  </PubmedData>
+</PubmedArticle>
+<PubmedArticle>
+  <MedlineCitation Status="PubMed-not-MEDLINE" Owner="NLM">
+    <PMID Version="1">22222222</PMID>
+    <Article PubModel="Print">
+      <Journal>
+        <JournalIssue CitedMedium="Print">
+          <PubDate><MedlineDate>2016 Nov-Dec</MedlineDate></PubDate>
+        </JournalIssue>
+        <Title>Example Reports</Title>
+      </Journal>
+      <ArticleTitle>Correction: A synthetic study of tumour immunity.</ArticleTitle>
+      <ELocationID EIdType="doi" ValidYN="Y">10.1000/example.124</ELocationID>
+      <Language>eng</Language>
+      <PublicationTypeList>
+        <PublicationType UI="D016425">Published Erratum</PublicationType>
+      </PublicationTypeList>
+    </Article>
+  </MedlineCitation>
+  <PubmedData>
+    <ArticleIdList>
+      <ArticleId IdType="pubmed">22222222</ArticleId>
+    </ArticleIdList>
+  </PubmedData>
+</PubmedArticle>
+</PubmedArticleSet>

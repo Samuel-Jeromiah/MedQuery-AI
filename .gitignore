@@ -2,8 +2,10 @@
 __pycache__/
 *.pyc
 .env
+.env.tmp
+.cache/
 *.log
-.streamlit/secrets.toml
+**/.streamlit/secrets.toml
 
 # Local-only files (not part of the project)
 .claude/
